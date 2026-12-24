@@ -1,0 +1,454 @@
+
+lanjut
+Oke! Kita mulai latihan persiapan LKS Artificial Intelligence 2026 dari awal. Saya akan bertindak sebagai mentor sekaligus pelatih lombamu.
+
+Kita tidak hanya belajar teori. Kamu akan mengetik kode langsung di VS Code, menjalankannya, memahami hasilnya, dan mengerjakan tantangan seperti kondisi lomba.
+
+PERTEMUAN 1 — Python, Pandas, dan Membaca Dataset
+Level 1 · Pemula
+Praktik langsung
+Estimasi 90 menit
+1. Target pembelajaran hari ini
+Setelah menyelesaikan pertemuan ini, kamu harus bisa:
+
+Memahami struktur program Python.
+
+Menggunakan variabel, list, dan function.
+
+Menggunakan Pandas dan NumPy.
+
+Membaca dataset CSV.
+
+Memeriksa isi dan tipe data.
+
+Mengetahui missing values.
+
+Membuat analisis statistik sederhana.
+
+Materi ini merupakan fondasi untuk tahap EDA dalam lomba.
+
+2. Persiapan VS Code
+Python for IT Operations: Zero to SRE | By Rahul Nethikar
+Pertama, buat folder:
+
+LKS_AI_PREPARATION
+Buka folder tersebut menggunakan VS Code.
+
+Buat struktur berikut:
+
+LKS_AI_PREPARATION/
+│
+├── project_01_student/
+│   ├── dataset/
+│   │   └── student.csv
+│   │
+│   └── main.py
+│
+└── README.md
+Buka terminal VS Code (Ctrl + Shift + ).
+
+Buat virtual environment:
+
+python -m venv .venv
+
+Aktifkan:
+
+.venv\Scripts\activate
+
+Install library:
+
+pip install numpy pandas matplotlib seaborn
+
+Coba periksa apakah berhasil:
+
+python -c "import pandas, numpy; print('Library berhasil digunakan!')"
+
+Jika muncul:
+
+Library berhasil digunakan!
+Berarti persiapan awal berhasil.
+
+3. Belajar memahami dataset
+Dalam lomba nanti, kamu akan diberikan dataset CSV yang belum tentu kamu kenal.
+
+Contoh dataset yang akan kita gunakan adalah data performa siswa.
+
+Buat file student.csv di folder dataset.
+
+Isi dengan data berikut:
+
+Dataset simulasi buatan untuk latihan, bukan dataset resmi lomba.
+
+nama,matematika,b_inggris,kehadiran,jam_belajar,status
+Andi,85,80,95,3,Lulus
+Budi,60,65,75,1,Tidak
+Citra,90,88,98,4,Lulus
+Deni,70,72,80,2,Lulus
+Eka,55,60,65,1,Tidak
+Fajar,88,85,90,3,Lulus
+Gina,75,78,85,2,Lulus
+Hadi,50,55,60,1,Tidak
+Intan,95,92,100,5,Lulus
+Joko,65,68,70,2,Tidak
+Dataset ini memiliki:
+
+10 baris data siswa.
+
+6 kolom.
+
+5 fitur input.
+
+1 target klasifikasi, yaitu status.
+
+Memahami struktur dataset
+
+10
+Jumlah baris
+
+6
+Jumlah kolom
+
+Kolom
+
+Tipe data
+
+nama
+
+String
+
+matematika
+
+Numerik
+
+b_inggris
+
+Numerik
+
+kehadiran
+
+Numerik
+
+jam_belajar
+
+Numerik
+
+status
+
+Kategorikal
+
+4. Praktik pertama: membaca dataset dengan Pandas
+Buka main.py.
+
+Ketik kode berikut:
+
+import pandas as pd
+import numpy as np
+
+# Membaca dataset
+df = pd.read_csv("dataset/student.csv")
+
+# Menampilkan dataset
+print(df)
+
+Jalankan:
+
+python main.py
+
+Apa yang terjadi?
+
+import pandas as pd: memanggil library Pandas.
+
+import numpy as np: memanggil NumPy.
+
+pd.read_csv(): membaca file CSV.
+
+df: variabel untuk menyimpan dataset.
+
+print(df): menampilkan data.
+
+Kamu perlu memahami bahwa df adalah DataFrame, yaitu struktur tabel yang digunakan Pandas untuk mengolah dataset.
+
+5. Praktik kedua: memahami isi dataset
+Sekarang tambahkan kode ini di bawah kode sebelumnya.
+
+print("\n=== 5 DATA PERTAMA ===")
+print(df.head())
+
+print("\n=== 5 DATA TERAKHIR ===")
+print(df.tail())
+
+print("\n=== INFORMASI DATASET ===")
+print(df.info())
+
+print("\n=== UKURAN DATASET ===")
+print(df.shape)
+
+print("\n=== NAMA KOLOM ===")
+print(df.columns)
+
+print("\n=== TIPE DATA ===")
+print(df.dtypes)
+
+Pelajari fungsi masing-masing:
+
+Kode
+
+Fungsi
+
+df.head()
+
+Melihat 5 data pertama
+
+df.tail()
+
+Melihat 5 data terakhir
+
+df.info()
+
+Informasi dataset
+
+df.shape
+
+Jumlah baris dan kolom
+
+df.columns
+
+Nama kolom
+
+df.dtypes
+
+Tipe setiap kolom
+
+Pandas for Data Science: A Beginner’s Guide, Part I | by Christine Egan | TDS Archive | Medium
+Ini adalah perintah yang wajib kamu hafalkan karena sering digunakan pada tahap awal EDA.
+
+6. Praktik ketiga: statistik deskriptif
+Sekarang kita mulai menganalisis data.
+
+Tambahkan:
+
+print("\n=== STATISTIK DESKRIPTIF ===")
+print(df.describe())
+
+Apa yang akan kamu dapatkan?
+
+Statistik
+
+Artinya
+
+count
+
+Jumlah data
+
+mean
+
+Rata-rata
+
+std
+
+Standar deviasi
+
+min
+
+Nilai terkecil
+
+25%
+
+Kuartil pertama
+
+50%
+
+Median
+
+75%
+
+Kuartil ketiga
+
+max
+
+Nilai terbesar
+
+Contoh pertanyaan yang harus bisa kamu jawab:
+
+Berapa rata-rata nilai matematika?
+
+Berapa nilai matematika tertinggi?
+
+Berapa rata-rata kehadiran?
+
+Apakah terdapat nilai yang terlalu rendah?
+
+Ini merupakan salah satu kemampuan penting dalam EDA.
+
+7. Praktik keempat: mencari missing values
+Misalnya dataset yang diberikan juri memiliki data kosong.
+
+Bagaimana cara menemukannya?
+
+Tambahkan:
+
+print("\n=== MISSING VALUES ===")
+print(df.isnull().sum())
+
+Untuk mengetahui jumlah keseluruhan:
+
+print("Total missing values:")
+print(df.isnull().sum().sum())
+
+Untuk mengetahui data duplikat:
+
+print("\n=== DATA DUPLIKAT ===")
+print(df.duplicated().sum())
+
+Ingat:
+
+isnull() mencari data kosong.
+
+sum() menghitung jumlahnya.
+
+duplicated() mencari baris duplikat.
+
+8. Praktik kelima: analisis sederhana
+Sekarang coba hitung jumlah siswa yang lulus dan tidak lulus.
+
+print("\n=== JUMLAH STATUS SISWA ===")
+print(df["status"].value_counts())
+
+Hitung rata-rata nilai matematika:
+
+rata_rata = df["matematika"].mean()
+
+print("Rata-rata matematika:", rata_rata)
+
+Hitung nilai tertinggi:
+
+nilai_tertinggi = df["matematika"].max()
+
+print("Nilai tertinggi:", nilai_tertinggi)
+
+Hitung nilai terendah:
+
+nilai_terendah = df["matematika"].min()
+
+print("Nilai terendah:", nilai_terendah)
+
+9. Tantangan pertama: simulasi mini LKS
+MINI COMPETITION
+
+Latihan wajib
+Student Dataset Analysis
+Simulasi tahap EDA · 30 menit
+
+EDA Done Right: Building Intuition Before Building Models | by Rachita Nanda | Medium
+Instruksi soal:
+
+Kamu adalah seorang Data Analyst. Sebuah sekolah memberikan dataset siswa. Kamu diminta menganalisis karakteristik dataset tersebut.
+
+Kerjakan tugas berikut tanpa menyalin seluruh kode dari materi di atas.
+
+Progress pengerjaan
+
+0/10
+
+
+Import Pandas dan NumPy.
+
+Baca file student.csv.
+
+Tampilkan 5 data pertama.
+
+Tampilkan informasi dataset.
+
+Tampilkan ukuran dataset.
+
+Tampilkan statistik deskriptif.
+
+Cari missing values.
+
+Cari data duplikat.
+
+Hitung jumlah siswa berdasarkan status.
+
+Hitung rata-rata setiap mata pelajaran.
+10. Uji pemahaman kamu
+Jangan langsung menggunakan Copilot untuk menjawab. Coba jawab berdasarkan pemahamanmu sendiri.
+
+Quiz Python & Pandas
+5 soal · Pilih satu jawaban setiap soal
+
+1. Perintah Pandas untuk membaca file CSV adalah...
+
+
+pd.open_csv()
+
+pd.read_csv()
+
+pd.load()
+
+pd.import()
+2. Apa fungsi df.shape?
+
+
+Melihat isi data
+
+Menghapus data
+
+Menampilkan jumlah baris dan kolom
+
+Menghitung rata-rata
+3. Perintah untuk mencari missing values adalah...
+
+
+df.isnull().sum()
+
+df.delete()
+
+df.empty()
+
+df.remove()
+4. Apa fungsi df.describe()?
+
+
+Menghapus duplikasi
+
+Statistik deskriptif
+
+Membaca file
+
+Membuat model AI
+5. Dalam kasus Student Performance, kolom status merupakan...
+
+
+Fitur input
+
+Index
+
+Target klasifikasi
+
+Nama file
+11. Tugas yang harus kamu kirimkan kepada saya
+Setelah praktik, kirimkan tiga hal:
+
+Screenshot hasil terminal VS Code setelah menjalankan main.py.
+
+Kode main.py yang sudah kamu buat.
+
+Jawaban quiz di atas.
+
+Saya akan memeriksa kode kamu seperti juri lomba:
+
+Apakah kodenya benar?
+
+Apakah penggunaan Pandas sudah tepat?
+
+Apakah hasil analisis sesuai?
+
+Apakah ada cara yang lebih efisien?
+
+Apakah kamu memahami kode yang kamu tulis?
+
+Materi selanjutnya: Pertemuan 2 – Exploratory Data Analysis (EDA) lebih mendalam, termasuk histogram, boxplot, scatter plot, heatmap korelasi, dan identifikasi outlier. Ini akan menjadi latihan langsung untuk tahap pertama LKS yang berbobot 20 poin.
+
+Jangan terburu-buru. Kuasai pertemuan pertama ini terlebih dahulu.
+
+
